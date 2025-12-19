@@ -1,0 +1,17 @@
+import React from "react";
+import { Navigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
+
+interface Props {
+  children: React.ReactNode;
+}
+
+const PrivateRoute: React.FC<Props> = ({ children }) => {
+  const { user, loading } = useAuth();
+
+  if (loading) return <p>Cargando...</p>;
+
+  return user ? <>{children}</> : <Navigate to="/login" />;
+};
+
+export default PrivateRoute;
